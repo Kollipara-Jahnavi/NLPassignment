@@ -51,3 +51,35 @@ Quick terminal check: `python cli.py check "Teh quick brwon fox"`.
 - Damerau (1964), Levenshtein (1966) — edit distance with transpositions.
 - Philips (1990) Metaphone — basis for the simplified phonetic key.
 - Witten & Bell (1991) — interpolation idea for the bigram model.
+
+
+## GitHub Codespaces: NLTK resource configuration
+
+NLTK may reject group-writable resource directories in
+GitHub Codespaces. The application supports the optional
+SPELL_NLTK_DIR environment variable to specify a private
+resource directory.
+
+Configure the resource location:
+
+    mkdir -p "$HOME/.nlp_spellchecker/nltk_data"
+    chmod 700 "$HOME/.nlp_spellchecker"
+    chmod 700 "$HOME/.nlp_spellchecker/nltk_data"
+    export SPELL_NLTK_DIR="$HOME/.nlp_spellchecker/nltk_data"
+
+If the corpora are already available locally:
+
+    cp -R nltk_data/corpora "$SPELL_NLTK_DIR/"
+    chmod -R go-w "$SPELL_NLTK_DIR"
+
+Configure resources and run tests:
+
+    python setup_resources.py
+    python -m unittest discover -s tests -v
+    python cli.py eval-hi
+
+Launch the multilingual application:
+
+    SPELL_MULTILINGUAL=1 SPELL_HOST=0.0.0.0 python app.py
+
+Open port 5000 through the Codespaces Ports panel.

@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-NLTK_DIR = ROOT / "nltk_data"
+NLTK_DIR = Path(os.environ.get("SPELL_NLTK_DIR", str(ROOT / "nltk_data"))).expanduser().resolve()
 CACHE_PATH = DATA_DIR / "cache" / "lexicon_cache.json.gz"
 TUNED_PARAMS_PATH = DATA_DIR / "tuned_params.json"
 RESULTS_DIR = ROOT / "results"
