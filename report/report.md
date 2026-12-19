@@ -286,6 +286,15 @@ Detailed results: product_testing/proposed_common_subset.csv
 All eight experimental screenshots are available in
 report/screenshots/languagetool.
 
+
+#### Experimental evidence from the proposed application
+
+![H7: Successful correction of reprot.](screenshots/proposed_app/H7.png)
+
+![H11: Unnecessary correction of the valid Hindi word uspe.](screenshots/proposed_app/H11.png)
+
+![H13: Successful mixed-script processing.](screenshots/proposed_app/H13.png)
+
 ## 8. Limitations and next steps
 
 1. **Small, group-authored datasets** (44 English, 27 Hindi sentences, plus a 24-sentence dev set). Results show direction, not precise rates.

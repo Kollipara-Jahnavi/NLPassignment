@@ -185,7 +185,7 @@ def _figure(line: str) -> str:
     caption, rel = match.groups()
     shots_dir = (ROOT / "report" / "screenshots").resolve()
     path = (ROOT / "report" / rel).resolve()
-    if path.parent != shots_dir or path.suffix.lower() != ".png":
+    if not path.is_relative_to(shots_dir) or path.suffix.lower() != ".png":
         raise BuildError(f"Image {rel!r} must be a .png inside report/screenshots/")
     try:
         data = base64.b64encode(path.read_bytes()).decode("ascii")
