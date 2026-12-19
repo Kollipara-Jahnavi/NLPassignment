@@ -1,0 +1,9 @@
+sentence_id,input,expected,predicted,correct
+H7,Mujhe yeh reprot kal tak chahiye.,Mujhe yeh report kal tak chahiye.,Mujhe yeh report kal tak chahiye.,True
+H8,Aaj ka schedual bahut busy hai.,Aaj ka schedule bahut busy hai.,Aaj ka schedule bahut busy hai.,True
+H11,"Client ne feedbak diya hai, uspe kaam karna hai.","Client ne feedback diya hai, uspe kaam karna hai.","Client ne feedback diya hai, usp kaam karna hai.",False
+H12,"Kal ka meeting cancel ho gaya, plese inform karo.","Kal ka meeting cancel ho gaya, please inform karo.","Kal ka meeting cancel ho gaya, please inform karo.",True
+H13,कल की meeting के लिए agenda भेज दो।,कल की meeting के लिए agenda भेज दो।,कल की meeting के लिए agenda भेज दो।,True
+H18,Hum log kal market gaye the.,Hum log kal market gaye the.,Hum log kal market gaye the.,True
+H20,"Woh to kal aayega, tab baat karenge.","Woh to kal aayega, tab baat karenge.","Woh to kal aayega, tab baat karenge.",True
+H26,Sab log office me the.,Sab log office me the.,Sab log office me the.,True

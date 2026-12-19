@@ -1,9 +1,9 @@
 ﻿sentence_id,sentence,LanguageTool_output,GoogleDocs_or_Word_output,Grammarly_or_other_output,observations,could_not_test
-H7,Mujhe yeh reprot kal tak chahiye.,,,,,
-H8,Aaj ka schedual bahut busy hai.,,,,,
-H11,Client ne feedbak diya hai uspe kaam karna hai.,,,,,
-H12,Kal ka meeting cancel ho gaya plese inform karo.,,,,,
-H13,कल की meeting के लिए agenda भेज दो।,,,,,
-H18,Hum log kal market gaye the.,,,,,
-H20,Woh to kal aayega tab baat karenge.,,,,,
-H26,Sab log office me the.,,,,,
+H7,Mujhe yeh reprot kal tak chahiye.,reprot -> report; no other spelling flags,,,,
+H8,Aaj ka schedual bahut busy hai.,schedual -> schedule; no other spelling flags,,,,
+H11,"Client ne feedbak diya hai, uspe kaam karna hai.",feedbak -> feedback; no other spelling flags,,,,
+H12,"Kal ka meeting cancel ho gaya, plese inform karo.",plese -> please; no other spelling flags,,,,
+H13,कल की meeting के लिए agenda भेज दो।,Unsupported-language error; sentence not processed,,,,LanguageTool could not process Devanagari-English mixed-script text.
+H18,Hum log kal market gaye the.,No errors found,,,,
+H20,"Woh to kal aayega, tab baat karenge.",No errors found,,,,
+H26,Sab log office me the.,No errors found,,,,

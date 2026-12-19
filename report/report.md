@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Jayant Kumar Samal | 2025aa05850 | 2025aa05850@wilp.bits-pilani.ac.in | _group to confirm_ |
 | Jandyala Sasanka | 2025aa05970 | 2025aa05970@wilp.bits-pilani.ac.in | _group to confirm_ |
-| Jahnavi Kollipara | 2025ab05120 | 2025ab05120@wilp.bits-pilani.ac.in | _group to confirm_ |
+| Jahnavi Kollipara | 2025ab05120 | 2025ab05120@wilp.bits-pilani.ac.in | Independent product testing, comparative evaluation, failure analysis, Codespaces resource configuration and documentation |
 | Chaitra P | 2025ab05200 | 2025ab05200@wilp.bits-pilani.ac.in | Built the initial implementation of the spell checker, evaluation code and datasets (with the AI coding assistant, see statement below); set up the project in the Prayogshala lab and ran the application, the unit tests and both evaluations there; took the lab screenshots; carried out the Microsoft Word part of the product comparison |
 
 _AI assistance statement:_ the starter code, datasets and first draft of this report were prepared with an AI coding assistant (Claude Code). All members reviewed and ran the code. _Group: edit or remove this line according to the course policy on AI use._
@@ -168,12 +168,123 @@ The workflow in the figure is what the prototype implements for English and Hind
 
 ### 7.4 Evaluation of existing products
 
-_TO BE COMPLETED BY THE GROUP._ This cannot be produced from the code. Test at least two products (for example LanguageTool and Google Docs, Microsoft Word or Grammarly) on the sentences listed in `product_testing/product_comparison_template.csv` (a common subset of the Hindi dataset), paste each product's output, and record in the last column anything that could not be tested (for example, a product that does not support Hindi, requires a paid plan, or cannot be run on Romanised text).
+#### Experimental methodology
 
-| Product | Version / date tested | Handles code-mixed text? | Handles Romanised Hindi? | Observed limitations | Could not test |
-|---|---|---|---|---|---|
-| _fill in_ | | | | | |
-| _fill in_ | | | | | |
+Eight sentences from the Hindi/Hinglish evaluation dataset
+were independently tested using the free LanguageTool online
+spell checker on 19 December 2026, in English (US) mode.
+The sentences were entered individually. Detected spelling
+errors, recommended replacements, unnecessary suggestions,
+and processing failures were recorded.
+
+#### LanguageTool experimental results
+
+| Test ID | Expected correction | Observed result | Outcome |
+|---|---|---|---|
+| H7 | reprot to report | report suggested | Correct |
+| H8 | schedual to schedule | schedule suggested | Correct |
+| H11 | feedbak to feedback | feedback suggested | Correct |
+| H12 | plese to please | please suggested | Correct |
+| H13 | No change | Unsupported-language error | Not processed |
+| H18 | No change | No errors found | Correct |
+| H20 | No change | No errors found | Correct |
+| H26 | No change | No errors found | Correct |
+
+#### Quantitative observations
+
+| Evaluation criterion | Result |
+|---|---|
+| Labelled English spelling errors detected | 4/4 (100%) |
+| Correct first recommendations | 4/4 (100%) |
+| Unnecessary spelling flags on processed sentences | 0 |
+| Correct Romanized sentences without suggestions | 3/3 |
+| Sentence processing coverage | 7/8 (87.5%) |
+
+#### Critical analysis
+
+LanguageTool demonstrated strong performance on the tested
+Romanized Hindi-English sentences, correctly identifying
+all four English spelling errors without unnecessary
+spelling suggestions.
+
+However, the Devanagari-English mixed-script sentence
+H13 returned an unsupported-language error. This indicates
+a limitation in mixed-script processing under the tested
+configuration. The sentence was therefore excluded from
+successful-processing metrics rather than being counted
+as a correct no-change prediction.
+
+The experiment evaluates English spelling recommendations
+within code-mixed text. It does not establish general
+Hindi spelling-correction accuracy or reveal the internal
+language identification mechanism of LanguageTool.
+
+The dataset is small, so these findings should not be
+generalized to all multilingual customer communications.
+
+#### Microsoft Word comparison
+
+The Microsoft Word results must be consolidated using the
+same eight input sentences before the final two-product
+comparison is completed.
+
+Detailed observations are recorded in
+product_testing/product_comparison_template.csv.
+
+LanguageTool resource: https://languagetool.org/spellchecking-english
+
+
+#### Common-subset comparison
+
+The enhanced application was independently evaluated in
+GitHub Codespaces using the same eight sentences tested
+with LanguageTool. All four labelled English spelling
+errors were correctly repaired.
+
+| Metric | Proposed application | LanguageTool |
+|---|---:|---:|
+| English errors detected | 4/4 | 4/4 |
+| Correct replacements/recommendations | 4/4 | 4/4 |
+| Detection precision | 0.800 | 1.000 |
+| Detection recall | 1.000 | 1.000 |
+| F1-score | 0.889 | 1.000 |
+| Unnecessary spelling flags | 1 | 0 |
+| Processing coverage | 100% | 87.5% |
+
+LanguageTool detection metrics are conditional on its
+successfully processed sentences and displayed recommendations.
+
+The proposed application successfully processed the
+Devanagari-English sentence H13, for which LanguageTool
+returned an unsupported-language error.
+
+However, in H11, the proposed application incorrectly
+changed the valid Romanized Hindi word uspe to usp,
+while LanguageTool preserved the original Hindi word.
+
+The results demonstrate a trade-off between mixed-script
+processing coverage and correction precision. Additional
+language-identification safeguards and conservative
+correction thresholds could reduce false corrections.
+
+The proposed application achieved a false-correction
+rate of 1/52 (1.92%) and sentence accuracy of 7/8 (87.5%)
+on this common subset.
+
+These results are preliminary because the subset contains
+only eight sentences and four labelled spelling errors.
+
+Detailed results: product_testing/proposed_common_subset.csv
+
+
+#### Experimental evidence from LanguageTool
+
+![Correct English spelling recommendation for H11.](screenshots/languagetool/H11.png)
+
+![Unsupported-language failure for H13.](screenshots/languagetool/H13.png)
+
+All eight experimental screenshots are available in
+report/screenshots/languagetool.
 
 ## 8. Limitations and next steps
 
