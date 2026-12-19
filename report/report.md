@@ -107,6 +107,50 @@ In the unchanged application, {{count_total:hindi_failures_before}} tokens faile
 | **Language identification** | (underlies both) | Nothing decides which language a word belongs to, so the English checker is applied to everything. |
 | **Candidate generation / ranking / context** | secondary | The corrections proposed for Hindi words are unrelated English words with weak evidence; and the context model is English-only, so it cannot recognise "to" in "Woh to kal aayega" as Hindi (तो). |
 
+
+#### Refined Hindi failure-cause audit
+
+An independent audit compared the character spans of
+flagged Devanagari tokens from the original application
+with those produced by the Unicode-aware tokenizer.
+
+| Refined failure cause | Count |
+|---|---:|
+| Devanagari word fragmentation | 45 |
+| Intact Devanagari words incorrectly flagged | 12 |
+| Romanized Hindi vocabulary and language-identification limitations | 48 |
+| Total | 105 |
+
+The original automatic classification attributed all 57
+Devanagari-related cases to tokenization. However, 12 of
+these tokens were intact Hindi words, including kal
+(Devanagari: कल), which were unnecessarily flagged.
+
+This distinction demonstrates that Unicode-aware
+tokenization alone cannot resolve all multilingual failures.
+Language identification and vocabulary coverage are also
+necessary.
+
+Two failures remain after the multilingual enhancement:
+
+- H11: uspe is incorrectly classified as English and
+  corrected to usp.
+- H21: jeet is flagged as uncertain but retained because
+  its language cannot be confidently determined.
+
+The second case demonstrates successful abstention despite
+an unnecessary flag.
+
+Both words are absent from the current Hinglish lexicon.
+Adding broader vocabulary coverage and improving word-level
+language identification are potential enhancements.
+
+This audit refines the interpretation of the existing
+failure cases without modifying the test dataset or the
+original evaluation metrics.
+
+Reproduction: python -m experiments.hindi_failure_audit
+
 ### 6.4 The enhancement
 
 Three lightweight changes, each evaluated separately (rows A, B, C in the table):
