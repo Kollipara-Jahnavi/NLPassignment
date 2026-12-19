@@ -1,0 +1,231 @@
+{
+  "overall": {
+    "Baseline (dictionary + edit distance)": {
+      "tokens": 359,
+      "gold_errors": 46,
+      "tp": 31,
+      "fp": 13,
+      "fn": 15,
+      "precision": 0.7045454545454546,
+      "recall": 0.6739130434782609,
+      "f1": 0.688888888888889,
+      "correction_accuracy": 0.5434782608695652,
+      "false_correction_rate": 0.022364217252396165,
+      "sentence_accuracy": 0.4772727272727273
+    },
+    "Proposed without context": {
+      "tokens": 359,
+      "gold_errors": 46,
+      "tp": 39,
+      "fp": 6,
+      "fn": 7,
+      "precision": 0.8666666666666667,
+      "recall": 0.8478260869565217,
+      "f1": 0.8571428571428571,
+      "correction_accuracy": 0.782608695652174,
+      "false_correction_rate": 0.012779552715654952,
+      "sentence_accuracy": 0.7272727272727273
+    },
+    "Proposed without real-word check": {
+      "tokens": 359,
+      "gold_errors": 46,
+      "tp": 30,
+      "fp": 5,
+      "fn": 16,
+      "precision": 0.8571428571428571,
+      "recall": 0.6521739130434783,
+      "f1": 0.7407407407407407,
+      "correction_accuracy": 0.6086956521739131,
+      "false_correction_rate": 0.009584664536741214,
+      "sentence_accuracy": 0.5681818181818182
+    },
+    "Proposed (full)": {
+      "tokens": 359,
+      "gold_errors": 46,
+      "tp": 38,
+      "fp": 6,
+      "fn": 8,
+      "precision": 0.8636363636363636,
+      "recall": 0.8260869565217391,
+      "f1": 0.8444444444444444,
+      "correction_accuracy": 0.782608695652174,
+      "false_correction_rate": 0.012779552715654952,
+      "sentence_accuracy": 0.7272727272727273
+    },
+    "Proposed + multilingual enhancement": {
+      "tokens": 359,
+      "gold_errors": 46,
+      "tp": 36,
+      "fp": 3,
+      "fn": 10,
+      "precision": 0.9230769230769231,
+      "recall": 0.782608695652174,
+      "f1": 0.8470588235294118,
+      "correction_accuracy": 0.6956521739130435,
+      "false_correction_rate": 0.003194888178913738,
+      "sentence_accuracy": 0.7272727272727273
+    }
+  },
+  "by_category": {
+    "Baseline (dictionary + edit distance)": {
+      "ambiguous": {
+        "tokens": 47,
+        "gold_errors": 6,
+        "tp": 3,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "correction_accuracy": 0.16666666666666666,
+        "false_correction_rate": 0.0,
+        "sentence_accuracy": 0.16666666666666666
+      },
+      "correct": {
+        "tokens": 77,
+        "gold_errors": 0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "correction_accuracy": null,
+        "false_correction_rate": 0.0,
+        "sentence_accuracy": 1.0
+      },
+      "multi_error": {
+        "tokens": 51,
+        "gold_errors": 22,
+        "tp": 18,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.8181818181818182,
+        "f1": 0.9,
+        "correction_accuracy": 0.6363636363636364,
+        "false_correction_rate": 0.0,
+        "sentence_accuracy": 0.16666666666666666
+      },
+      "non_word": {
+        "tokens": 61,
+        "gold_errors": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correction_accuracy": 1.0,
+        "false_correction_rate": 0.0,
+        "sentence_accuracy": 1.0
+      },
+      "proper_domain": {
+        "tokens": 62,
+        "gold_errors": 2,
+        "tp": 2,
+        "fp": 12,
+        "fn": 0,
+        "precision": 0.14285714285714285,
+        "recall": 1.0,
+        "f1": 0.25,
+        "correction_accuracy": 1.0,
+        "false_correction_rate": 0.11666666666666667,
+        "sentence_accuracy": 0.375
+      },
+      "real_word": {
+        "tokens": 61,
+        "gold_errors": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "correction_accuracy": 0.0,
+        "false_correction_rate": 0.0,
+        "sentence_accuracy": 0.0
+      }
+    },
+    "Proposed (full)": {
+      "ambiguous": {
+        "tokens": 47,
+        "gold_errors": 6,
+        "tp": 3,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "correction_accuracy": 0.5,
+        "false_correction_rate": 0.0,
+        "sentence_accuracy": 0.5
+      },
+      "correct": {
+        "tokens": 77,
+        "gold_errors": 0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "correction_accuracy": null,
+        "false_correction_rate": 0.012987012987012988,
+        "sentence_accuracy": 0.875
+      },
+      "multi_error": {
+        "tokens": 51,
+        "gold_errors": 22,
+        "tp": 18,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.8181818181818182,
+        "f1": 0.9,
+        "correction_accuracy": 0.7272727272727273,
+        "false_correction_rate": 0.0,
+        "sentence_accuracy": 0.3333333333333333
+      },
+      "non_word": {
+        "tokens": 61,
+        "gold_errors": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correction_accuracy": 1.0,
+        "false_correction_rate": 0.0,
+        "sentence_accuracy": 1.0
+      },
+      "proper_domain": {
+        "tokens": 62,
+        "gold_errors": 2,
+        "tp": 2,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.2857142857142857,
+        "recall": 1.0,
+        "f1": 0.4444444444444445,
+        "correction_accuracy": 1.0,
+        "false_correction_rate": 0.05,
+        "sentence_accuracy": 0.625
+      },
+      "real_word": {
+        "tokens": 61,
+        "gold_errors": 8,
+        "tp": 7,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333,
+        "correction_accuracy": 0.875,
+        "false_correction_rate": 0.0,
+        "sentence_accuracy": 0.875
+      }
+    }
+  }
+}

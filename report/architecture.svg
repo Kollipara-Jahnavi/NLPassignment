@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+  <title id="t">Proposed multilingual spell-checking workflow</title>
+  <desc id="d">Text flows through preprocessing, word-level language identification, a router, candidate generation, contextual ranking and a correction decision that either auto-corrects, asks the user, or keeps the original.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1f36"/>
+    </marker>
+    <style>
+      .box { fill:#eef1fb; stroke:#1434cb; stroke-width:1.5; }
+      .hi { fill:#fdeabf; stroke:#b07a00; stroke-width:1.5; }
+      .ok { fill:#d7f2dd; stroke:#2f7d49; stroke-width:1.5; }
+      .ask { fill:#fde1e1; stroke:#a30000; stroke-width:1.5; }
+      .t { fill:#1a1f36; }
+      .small { font-size:11px; fill:#555d75; }
+      .line { stroke:#1a1f36; stroke-width:1.6; fill:none; marker-end:url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="box" x="300" y="10" width="300" height="46" rx="8"/>
+  <text class="t" x="450" y="30" text-anchor="middle" font-weight="600">Input text (any mix of English / Hindi)</text>
+  <text class="small" x="450" y="46" text-anchor="middle">Devanagari, Romanized Hindi, English, digits, URLs</text>
+  <path class="line" d="M450,56 L450,78"/>
+
+  <rect class="box" x="260" y="78" width="380" height="52" rx="8"/>
+  <text class="t" x="450" y="98" text-anchor="middle" font-weight="600">1. Preprocessing</text>
+  <text class="small" x="450" y="115" text-anchor="middle">Unicode-aware tokenizer · sentence split (. ? ! danda) · normalise apostrophes</text>
+  <path class="line" d="M450,130 L450,152"/>
+
+  <rect class="hi" x="200" y="152" width="500" height="92" rx="8"/>
+  <text class="t" x="450" y="172" text-anchor="middle" font-weight="600">2. Word-level language identification</text>
+  <text class="small" x="450" y="190" text-anchor="middle">a) script test (Devanagari)   b) lexicon lookup (English vs Hinglish)</text>
+  <text class="small" x="450" y="206" text-anchor="middle">c) words in both lexicons → vote of neighbours within ±2 words</text>
+  <text class="small" x="450" y="222" text-anchor="middle">d) out-of-lexicon words → character-bigram log-ratio, else "unknown"</text>
+  <path class="line" d="M450,244 L450,270"/>
+
+  <polygon class="hi" points="450,270 560,305 450,340 340,305"/>
+  <text class="t" x="450" y="302" text-anchor="middle" font-weight="600">Router</text>
+  <text class="small" x="450" y="318" text-anchor="middle">language label?</text>
+
+  <path class="line" d="M340,305 L150,305 L150,372"/>
+  <text class="small" x="245" y="297" text-anchor="middle">hi-deva / hi-latn</text>
+  <rect class="ok" x="40" y="372" width="220" height="64" rx="8"/>
+  <text class="t" x="150" y="394" text-anchor="middle" font-weight="600">Protect: pass through</text>
+  <text class="small" x="150" y="412" text-anchor="middle">English checker not applied;</text>
+  <text class="small" x="150" y="426" text-anchor="middle">optional per-language checker later</text>
+
+  <path class="line" d="M560,305 L760,305 L760,372"/>
+  <text class="small" x="660" y="297" text-anchor="middle">unknown language</text>
+  <rect class="ask" x="650" y="372" width="220" height="64" rx="8"/>
+  <text class="t" x="760" y="394" text-anchor="middle" font-weight="600">Flag, keep original</text>
+  <text class="small" x="760" y="412" text-anchor="middle">ask the user to confirm;</text>
+  <text class="small" x="760" y="426" text-anchor="middle">never auto-correct</text>
+
+  <path class="line" d="M450,340 L450,372"/>
+  <text class="small" x="480" y="360">english</text>
+  <rect class="box" x="300" y="372" width="300" height="64" rx="8"/>
+  <text class="t" x="450" y="392" text-anchor="middle" font-weight="600">3. Candidate generation</text>
+  <text class="small" x="450" y="409" text-anchor="middle">edit distance ≤ 2 (ins/del/sub/transpose) · phonetic key</text>
+  <text class="small" x="450" y="424" text-anchor="middle">dictionary · confusion sets for real-word errors</text>
+  <path class="line" d="M450,436 L450,462"/>
+
+  <rect class="box" x="300" y="462" width="300" height="64" rx="8"/>
+  <text class="t" x="450" y="482" text-anchor="middle" font-weight="600">4. Contextual ranking</text>
+  <text class="small" x="450" y="499" text-anchor="middle">score = w·edit + w·phonetic + w·frequency + w·context</text>
+  <text class="small" x="450" y="514" text-anchor="middle">context = bigram language model over neighbours</text>
+  <path class="line" d="M450,526 L450,552"/>
+
+  <polygon class="hi" points="450,552 600,590 450,628 300,590"/>
+  <text class="t" x="450" y="586" text-anchor="middle" font-weight="600">5. Decision</text>
+  <text class="small" x="450" y="602" text-anchor="middle">score ≥ threshold and clear margin?</text>
+
+  <path class="line" d="M300,590 L150,590 L150,640"/>
+  <text class="small" x="225" y="582" text-anchor="middle">no / ambiguous</text>
+  <rect class="ask" x="40" y="640" width="220" height="48" rx="8"/>
+  <text class="t" x="150" y="661" text-anchor="middle" font-weight="600">Keep original, ask user</text>
+  <text class="small" x="150" y="677" text-anchor="middle">show candidates and reason</text>
+
+  <path class="line" d="M600,590 L760,590 L760,640"/>
+  <text class="small" x="680" y="582" text-anchor="middle">yes</text>
+  <rect class="ok" x="650" y="640" width="220" height="48" rx="8"/>
+  <text class="t" x="760" y="661" text-anchor="middle" font-weight="600">Auto-correct, user can undo</text>
+  <text class="small" x="760" y="677" text-anchor="middle">show reason and alternatives</text>
+</svg>

@@ -1,0 +1,45 @@
+id,category,input,expected,notes
+N1,non_word,I recieve many emails every morning.,I receive many emails every morning.,transposition
+N2,non_word,The meeting is schedualed for tomorrow afternoon.,The meeting is scheduled for tomorrow afternoon.,insertion
+N3,non_word,She was very hapy with the final result.,She was very happy with the final result.,deletion
+N4,non_word,Please send me the adress of the new office.,Please send me the address of the new office.,deletion
+N5,non_word,We definately need more time to finish the project.,We definitely need more time to finish the project.,phonetic / substitution
+N6,non_word,He went to the libary to borrow a book.,He went to the library to borrow a book.,deletion
+N7,non_word,The weather was beautifull yesterday evening.,The weather was beautiful yesterday evening.,insertion
+N8,non_word,Thier plan was accepted by the committee.,Their plan was accepted by the committee.,transposition
+R1,real_word,I think there going to arrive late tonight.,I think they're going to arrive late tonight.,there/they're
+R2,real_word,Their is a small park near my house.,There is a small park near my house.,their/there
+R3,real_word,He is taller then his brother.,He is taller than his brother.,then/than
+R4,real_word,The medicine had a strong affect on the patient.,The medicine had a strong effect on the patient.,affect/effect
+R5,real_word,I will meet you hear tomorrow morning.,I will meet you here tomorrow morning.,hear/here
+R6,real_word,Your welcome to join us for dinner.,You're welcome to join us for dinner.,your/you're
+R7,real_word,She is going too the market this evening.,She is going to the market this evening.,too/to
+R8,real_word,Whether is nice today so we went outside.,Weather is nice today so we went outside.,whether/weather
+M1,multi_error,Teh quick brwon fox jumps over the lazy dgo.,The quick brown fox jumps over the lazy dog.,three non-words
+M2,multi_error,I recieved the pakage yesterday but it was damged.,I received the package yesterday but it was damaged.,three non-words
+M3,multi_error,Their was a lot of trafic so we arived late.,There was a lot of traffic so we arrived late.,real-word plus two non-words
+M4,multi_error,They dont know wich option is the bset.,They don't know which option is the best.,three non-words
+M5,multi_error,The studnets submited thier assigments befor the deadlien.,The students submitted their assignments before the deadline.,five non-words
+M6,multi_error,Pleas confirm wether you recieved the documnet.,Please confirm whether you received the document.,four non-words
+P1,proper_domain,Priya traveled from Mumbai to Bangalore last week.,Priya traveled from Mumbai to Bangalore last week.,proper nouns unchanged
+P2,proper_domain,We deployed the service on Kubernetes using Docker.,We deployed the service on Kubernetes using Docker.,domain terms in lexicon
+P3,proper_domain,The NLP team trained a BERT model with PyTorch.,The NLP team trained a BERT model with PyTorch.,acronyms and domain terms
+P4,proper_domain,Rahul works at Infosys in Pune.,Rahul works at Infosys in Pune.,proper nouns unchanged
+P5,proper_domain,Tokenization and lemmatization are common preprocessing steps.,Tokenization and lemmatization are common preprocessing steps.,domain terms
+P6,proper_domain,Priya recieved the report from Mumbai yesterday.,Priya received the report from Mumbai yesterday.,typo next to proper nouns
+P7,proper_domain,The API returns a JSON response with the user's emial.,The API returns a JSON response with the user's email.,typo next to acronyms
+P8,proper_domain,Dr. Sharma prescribed paracetamol for the fever.,Dr. Sharma prescribed paracetamol for the fever.,domain term NOT in lexicon
+A1,ambiguous,I need to buy a new coat for the wintr.,I need to buy a new coat for the winter.,winter vs wintry
+A2,ambiguous,She likes to ake cookies on weekends.,She likes to bake cookies on weekends.,bake/make/take/cake
+A3,ambiguous,The hotl was close to the beach.,The hotel was close to the beach.,hotel/hotly
+A4,ambiguous,He sad that he would come tomorrow.,He said that he would come tomorrow.,valid word sad vs said
+A5,ambiguous,Can you send the fil by tonight?,Can you send the file by tonight?,file/fill/film/fit
+A6,ambiguous,They wated for an hour before the bus came.,They waited for an hour before the bus came.,waited/wanted/wasted
+C1,correct,The committee approved the budget for next year.,The committee approved the budget for next year.,no change
+C2,correct,It's a pleasure to meet you and I hope we can work together.,It's a pleasure to meet you and I hope we can work together.,contraction
+C3,correct,She doesn't like coffee but he does.,She doesn't like coffee but he does.,contraction
+C4,correct,The conference will be held in Singapore in March.,The conference will be held in Singapore in March.,proper noun
+C5,correct,Their house is near the river and they're proud of it.,Their house is near the river and they're proud of it.,confusable words used correctly
+C6,correct,I'd rather stay home than go out in this weather.,I'd rather stay home than go out in this weather.,confusable words used correctly
+C7,correct,We use machine learning to analyse customer feedback.,We use machine learning to analyse customer feedback.,British spelling
+C8,correct,Please call me if you have any questions about the schedule.,Please call me if you have any questions about the schedule.,no change

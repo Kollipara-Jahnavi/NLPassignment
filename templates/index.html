@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context-Aware Spell Checker — Group 39</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Context-Aware Spell Checker</h1>
+    <p>NLP Applications · Assignment 1 PS6 · Group 39</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="input-heading">
+      <h2 id="input-heading">1. Enter text</h2>
+      <label for="input" class="visually-hidden">Text to check</label>
+      <textarea id="input" rows="5" maxlength="{{ max_chars }}" spellcheck="false"
+        placeholder="Type or paste several sentences, e.g. I recieve many emails. Their is a park near my house."></textarea>
+      <div class="actions">
+        <button id="check" type="button" class="primary">Check spelling</button>
+        <button id="example" type="button">Load example</button>
+        <span id="count" aria-live="off"></span>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="review" hidden aria-labelledby="review-heading">
+      <h2 id="review-heading">2. Review suggestions</h2>
+      <p class="legend">
+        <span class="swatch corrected"></span> corrected automatically
+        <span class="swatch uncertain"></span> uncertain — original kept, please confirm
+        <span class="hint">Select a highlighted word to see candidates and the reason.</span>
+      </p>
+      <div id="highlighted" class="text-box" aria-label="Text with highlighted words"></div>
+
+      <div id="detail" class="detail" hidden>
+        <h3 id="detail-title"></h3>
+        <p id="detail-explanation"></p>
+        <fieldset>
+          <legend>Choose a correction</legend>
+          <div id="options"></div>
+        </fieldset>
+      </div>
+
+      <div class="actions">
+        <button id="accept-all" type="button">Accept all suggestions</button>
+        <button id="reject-all" type="button">Reject all (keep original)</button>
+        <button id="apply" type="button" class="primary">Apply &amp; print to terminal</button>
+      </div>
+
+      <div class="columns">
+        <div>
+          <h3>Original text</h3>
+          <pre id="original" class="text-box"></pre>
+        </div>
+        <div>
+          <h3>Corrected text</h3>
+          <pre id="corrected" class="text-box"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+row_id,category,sentence,token,expected,output,failure_type,likely_cause,manual_notes
+H11,code_mixed,"Client ne feedbak diya hai, uspe kaam karna hai.",uspe,uspe,usp,false correction,vocabulary limitation,
+H21,ambiguous,Is baar hum jeet gaye.,jeet,jeet,jeet,false flag (original kept),vocabulary limitation,

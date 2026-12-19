@@ -1,0 +1,12 @@
+{
+  "w_edit": 0.7,
+  "w_phon": 0.1,
+  "w_freq": 0.0,
+  "w_ctx": 0.2,
+  "accept_threshold": 0.55,
+  "margin": 0.0,
+  "realword_margin": 2.0,
+  "max_auto_distance": 2,
+  "ctx_temperature": 1.0,
+  "langid_margin": 0.15
+}

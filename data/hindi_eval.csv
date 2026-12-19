@@ -1,0 +1,28 @@
+id,category,input,expected,notes
+H1,pure_hindi,मैं कल दिल्ली जा रहा हूँ।,मैं कल दिल्ली जा रहा हूँ।,Devanagari only
+H2,pure_hindi,यह किताब बहुत अच्छी है।,यह किताब बहुत अच्छी है।,Devanagari only
+H3,pure_hindi,हमें समय पर काम पूरा करना है।,हमें समय पर काम पूरा करना है।,Devanagari only
+H4,pure_hindi,आज मौसम बहुत सुहावना है।,आज मौसम बहुत सुहावना है।,Devanagari only
+H5,pure_hindi,क्या आप मेरी मदद कर सकते हैं?,क्या आप मेरी मदद कर सकते हैं?,Devanagari only
+H6,code_mixed,"Kal meeting hai, please confirm karo.","Kal meeting hai, please confirm karo.","Roman Hindi + English, no error"
+H7,code_mixed,Mujhe yeh reprot kal tak chahiye.,Mujhe yeh report kal tak chahiye.,English typo inside Hinglish
+H8,code_mixed,Aaj ka schedual bahut busy hai.,Aaj ka schedule bahut busy hai.,English typo inside Hinglish
+H9,code_mixed,Main office se ghar ja raha hoon.,Main office se ghar ja raha hoon.,main is valid in both languages
+H10,code_mixed,Tum project ka update bhej do na.,Tum project ka update bhej do na.,no error
+H11,code_mixed,"Client ne feedbak diya hai, uspe kaam karna hai.","Client ne feedback diya hai, uspe kaam karna hai.",English typo inside Hinglish
+H12,code_mixed,"Kal ka meeting cancel ho gaya, plese inform karo.","Kal ka meeting cancel ho gaya, please inform karo.",English typo inside Hinglish
+H13,mixed_script,कल की meeting के लिए agenda भेज दो।,कल की meeting के लिए agenda भेज दो।,Devanagari + English in one sentence
+H14,mixed_script,यह document कल तक submit करना है।,यह document कल तक submit करना है।,Devanagari + English in one sentence
+H15,transliteration,Aap kaise hain? Main theek hoon.,Aap kaise hain? Main theek hoon.,Romanized Hindi
+H16,transliteration,Mujhe nahin pata ki wo kab aayega.,Mujhe nahin pata ki wo kab aayega.,"spelling variants nahin/nahi, wo/woh"
+H17,transliteration,Kya tum kal party me aaoge?,Kya tum kal party me aaoge?,me = mein
+H18,transliteration,Hum log kal market gaye the.,Hum log kal market gaye the.,the = थे
+H19,ambiguous,Main chai pee raha hoon.,Main chai pee raha hoon.,main = मैं
+H20,ambiguous,"Woh to kal aayega, tab baat karenge.","Woh to kal aayega, tab baat karenge.",to = तो
+H21,ambiguous,Is baar hum jeet gaye.,Is baar hum jeet gaye.,is = इस
+H22,ambiguous,"Bas ab kam karna hai, par time nahi hai.","Bas ab kam karna hai, par time nahi hai.","bas, par, kam"
+H23,correct_multilingual,"Thank you, aapki help ke liye.","Thank you, aapki help ke liye.",no error
+H24,correct_multilingual,"Please share the file, main check karta hoon.","Please share the file, main check karta hoon.",no error
+H25,correct_multilingual,This is a correct English sentence for testing.,This is a correct English sentence for testing.,English control
+H26,correct_multilingual,Sab log office me the.,Sab log office me the.,the = थे
+H27,ambiguous,"Yeh sab kuch kal tak ho jayega, to tension mat lo.","Yeh sab kuch kal tak ho jayega, to tension mat lo.",to = तो
